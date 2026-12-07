@@ -1,0 +1,77 @@
+
+
+Task 1: Create your GitHub repository
+What I did: Signed into GitHub and created a new public repository for my capstone project with a README file included.
+
+
+Task 2: Create a text file for your API keys
+What I did: Created a local plain-text file on my computer to safely store my API keys and tokens without uploading them to GitHub.
+Settings or values used: File name = api_keys.txt
+Problems and fixes: None.
+Result: Local key storage file created successfully.
+
+Task 3: Create a Groq account and get an API key
+What I did: Signed up on console.groq.com, generated a new API key for the lab, and saved it locally in api_keys.txt.
+
+Problems and fixes: None.
+Result: Groq API key generated and saved securely.
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Created a free account on app.pinecone.io, copied my API key, and saved it in api_keys.txt.
+Settings or values used: Plan = Free tier
+Problems and fixes: None.
+Result: Pinecone API key obtained and saved securely.
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+What I did: Signed up on dash.cloudflare.com, verified my email, generated a Workers AI API token, copied my Account ID, and checked the Text Embeddings model catalog.
+Settings or values used: Embedding model = @cf/baai/bge-large-en-v1.5 (1024 dimensions)
+Problems and fixes: None.
+Result: Cloudflare Account ID, API token, and embedding model confirmed.
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded PDF_Chatbot.ipynb to Google Colab, saved a copy to Google Drive, renamed it, and pasted my Cloudflare, Pinecone, and Groq credentials into the code cells.
+ Model = @cf/baai/bge-large-en-v1.5
+
+Result: All API connections configured properly in the notebook.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Ran the install and import cells, uploaded the provided lab PDF, extracted its text, split it into chunks, generated 1024-dimension embeddings via Cloudflare, and uploaded them to Pinecone.
+Problems and fixes: None.
+Result: [NUMBER_OF_CHUNKS_500] chunks created and stored successfully in Pinecone.
+
+Task 8: Wrote my own system prompt
+What I did: Replaced the placeholder reminder in Section 4 with my own system prompt defining the chatbot's role, context rules, fallback response, and answer formatting.
+Settings or values used:
+
+Problems and fixes: None.
+Result: System prompt updated and executed in Section 4.
+
+Task 9: Create three indexes with different chunk settings
+What I did: Repeated the chunking and Pinecone upload steps with smaller and larger chunk settings so I could compare three different indexes.
+Settings or values used:
+- Setup A (Small): chunk_size = 200, chunk_overlap = 20, index = [YOUR_ROLL_NO]-chunk200 ([NUMBER_OF_CHUNKS_200] chunks)
+- Setup B (Medium): chunk_size = 500, chunk_overlap = 50, index = [YOUR_ROLL_NO]-chunk500 ([NUMBER_OF_CHUNKS_500] chunks)
+- Setup C (Large): chunk_size = 1000, chunk_overlap = 100, index = [YOUR_ROLL_NO]-chunk1000 ([NUMBER_OF_CHUNKS_1000] chunks)
+Problems and fixes: [Write "None." or mention if you had to change the index name in both places in Section 3.]
+Result: All three indexes created and verified on the Pinecone dashboard.
+
+Task 10: Test all three indexes with the same question
+What I did: Switched the index variable between all three Pinecone indexes, launched the Gradio chat interface for each one, asked the exact same question in a fresh chat, and recorded the answers for my report.
+Settings or values used:
+Question asked = what is deep learning- 
+- Setup B (500/50) 
+Task 11: Clean your notebook before sharing
+What I did: Removed all real API keys and Account IDs from the Colab notebook, replaced them with the original placeholder strings, checked all outputs to ensure no keys were visible, and downloaded the .ipynb file.
+Settings or values used: Problems and fixes: None.
+Result: Notebook scrubbed of all secrets and saved locally.
+
+Task 12: Keep a log file
+What I did: Documented every lab task, setting, error/fix, and result in a structured text log file.
+
+Problems and fixes: Double-checked that no secret API keys were written inside the log file.
+Result: Complete development log finalized.
+
+Task 13: Push your work to GitHub
+What I did: Exported my lab report to PDF and uploaded only the cleaned notebook, PDF report, and log file to my GitHub repository, then verified the files online.
+Problems and fixes: Made sure api_keys.txt was NOT uploaded and verified on GitHub that no keys appeared in the notebook.
+Result: All three required files pushed to GitHub and repository link submitted on Google Classroom.
